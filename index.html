@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>现金流游戏 · 单人版</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="title-row">
+        <h1>💰 现金流游戏</h1>
+        <div class="header-actions">
+          <button class="ghost-btn" id="rulesBtn" type="button">📖 规则</button>
+          <button class="ghost-btn" id="knowledgeBtn" type="button">📘 知识 <span class="badge" id="knowledgeCount">0</span></button>
+          <button class="ghost-btn" id="restartBtn" type="button">重开</button>
+        </div>
+      </div>
+      <div class="status-row">
+        <span id="professionLabel">—</span>
+        <span class="dot">·</span>
+        <span>第 <b id="monthLabel">0</b> 月</span>
+        <span class="dot">·</span>
+        <span>掷骰 <b id="rollLabel">0</b> 次</span>
+      </div>
+    </header>
+
+    <section class="board" id="board">
+      <!-- 24 格由 JS 生成 -->
+      <div class="statement" id="statement">
+        <div class="statement-title">每月收支</div>
+        <div class="row"><span>税后工资</span><b id="netSalaryVal">$0</b></div>
+        <div class="row highlight"><span>被动收入</span><b id="passiveVal">$0</b></div>
+        <div class="sep"></div>
+        <div class="row"><span>生活开支</span><b id="livingVal">$0</b></div>
+        <div class="row"><span>贷款月供</span><b id="debtPayVal">$0</b></div>
+        <div class="sep"></div>
+        <div class="row strong"><span>月现金流</span><b id="cashflowVal">$0</b></div>
+        <div class="row strong"><span>现金</span><b id="cashVal">$0</b></div>
+        <div class="row"><span>总负债</span><b id="debtVal">$0</b></div>
+      </div>
+    </section>
+
+    <section class="freedom">
+      <div class="freedom-label">
+        <span>财务自由进度（被动收入 ÷ 总支出）</span>
+        <span id="freedomPct">0%</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="freedomBar"></div></div>
+      <div class="chips">
+        <span class="chip">净资产 <b id="netWorthVal">$0</b></span>
+        <span class="chip">储蓄 <b id="savingsVal">$0</b></span>
+        <span class="chip">信用分 <b id="creditVal">700</b></span>
+        <span class="chip">生活 <b id="lifestyleVal">正常</b></span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="dice-area">
+        <div class="dice" id="dice"></div>
+        <button class="roll-btn" id="rollBtn" type="button">🎲 掷骰子</button>
+      </div>
+    </section>
+
+    <section class="decision">
+      <div class="tabs" id="tabs"></div>
+      <div class="panel" id="panel"></div>
+    </section>
+
+    <div class="log" id="log"></div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="overlay" id="overlay">
+      <div class="dialog" id="dialog"></div>
+    </div>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
